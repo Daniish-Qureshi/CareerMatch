@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareerMatch — Career Suggestion & Assessment</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <img src="growth.png" alt="logo" class="logo" aria-hidden="true">
+                <h1>CareerMatch</h1>
+            </div>
+            <div class="header-actions">
+                <button id="export-pdf" class="btn ghost">Export PDF</button>
+                <button id="reset-btn" class="btn ghost">Reset</button>
+            </div>
+        </header>
+
+        <section class="card panel form-panel">
+            <div class="form-top">
+                <h2>Find careers that fit you</h2>
+                <p class="muted">Complete the short assessment. We'll match your profile to best-fit careers.</p>
+            </div>
+
+            <div class="progress-wrap">
+                <div id="progress" class="progress">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="progress-text" class="progress-text">Step 1 of 5</div>
+            </div>
+
+            <form id="career-form" class="multi-step-form" novalidate>
+                <!-- Step 1: Personal Info -->
+                <fieldset class="form-step active" data-step="1">
+                    <legend>Personal Info</legend>
+                    <label class="field">
+                        <span class="label">Full name</span>
+                        <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                    </label>
+                    <label class="field">
+                        <span class="label">Age</span>
+                        <input type="number" id="age" name="age" min="13" max="120" placeholder="25" required>
+                    </label>
+                    <label class="field">
+                        <span class="label">Email (optional)</span>
+                        <input type="email" id="email" name="email" placeholder="you@example.com">
+                    </label>
+                    <div class="step-actions">
+                        <button type="button" class="btn" data-action="next">Next</button>
+                    </div>
+                </fieldset>
+
+                <!-- Step 2: Education -->
+                <fieldset class="form-step" data-step="2">
+                    <legend>Education</legend>
+                    <label class="field">
+                        <span class="label">Highest level</span>
+                        <select id="education" name="education">
+                            <option value="none">No formal education</option>
+                            <option value="highschool">High school diploma</option>
+                            <option value="associate">Associate degree</option>
+                            <option value="bachelors">Bachelor's degree</option>
+                            <option value="masters">Master's degree</option>
+                            <option value="phd">PhD / Doctorate</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="label">Desired salary (annual USD)</span>
+                        <input type="number" id="salary" name="salary" placeholder="50000">
+                    </label>
+                    <div class="step-actions">
+                        <button type="button" class="btn ghost" data-action="prev">Back</button>
+                        <button type="button" class="btn" data-action="next">Next</button>
+                    </div>
+                </fieldset>
+
+                <!-- Step 3: Skills -->
+                <fieldset class="form-step" data-step="3">
+                    <legend>Skills</legend>
+                    <p class="muted">Select the skills you have. You can add multiple.</p>
+                    <div class="checkbox-grid" id="skills-grid">
+                        <!-- populated by JS -->
+                    </div>
+                    <div class="step-actions">
+                        <button type="button" class="btn ghost" data-action="prev">Back</button>
+                        <button type="button" class="btn" data-action="next">Next</button>
+                    </div>
+                </fieldset>
+
+                <!-- Step 4: Interests -->
+                <fieldset class="form-step" data-step="4">
+                    <legend>Interests</legend>
+                    <p class="muted">Choose what topics excite you.</p>
+                    <div class="checkbox-grid" id="interests-grid">
+                        <!-- populated by JS -->
+                    </div>
+                    <div class="step-actions">
+                        <button type="button" class="btn ghost" data-action="prev">Back</button>
+                        <button type="button" class="btn" data-action="next">Next</button>
+                    </div>
+                </fieldset>
+
+                <!-- Step 5: Work Preferences -->
+                <fieldset class="form-step" data-step="5">
+                    <legend>Work Preferences</legend>
+                    <label class="field">
+                        <span class="label">Work style</span>
+                        <select id="work-style" name="work-style">
+                            <option value="team">Team-oriented</option>
+                            <option value="independent">Independent</option>
+                            <option value="lead">Leadership / Management</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span class="label">Work environment</span>
+                        <select id="environment" name="environment">
+                            <option value="office">Office</option>
+                            <option value="remote">Remote</option>
+                            <option value="hybrid">Hybrid</option>
+                            <option value="field">Field / On-site</option>
+                        </select>
+                    </label>
+                    <div class="step-actions">
+                        <button type="button" class="btn ghost" data-action="prev">Back</button>
+                        <button type="submit" class="btn primary">See Suggestions</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+        <section id="results" class="card panel results-panel hidden">
+            <div class="results-header">
+                <h2>Recommended Careers</h2>
+                <p class="muted">Top matches based on your profile. Save, export, or share your results.</p>
+            </div>
+
+            <div class="results-meta">
+                <div id="summary" class="summary"></div>
+                <div class="results-actions">
+                    <input id="email-capture" type="email" placeholder="Enter email to receive report (optional)">
+                    <button id="send-email" class="btn ghost">Send (placeholder)</button>
+                </div>
+            </div>
+
+            <div id="tips" class="tips"></div>
+
+            <div id="careers-list" class="careers-list" aria-live="polite">
+                <!-- cards rendered here (lazy) -->
+            </div>
+
+            <div class="results-footer">
+                <button id="back-to-form" class="btn ghost">Back to Form</button>
+                <button id="export-pdf-bottom" class="btn">Export as PDF</button>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <script src="script.js" type="module"></script>
+</body>
+</html>  
